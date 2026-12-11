@@ -16,7 +16,7 @@ it, write a first routing config, and use the everyday options.
 ### Option A: Download a prebuilt binary (recommended)
 
 Grab the archive for your OS and CPU architecture from the [GitHub
-Releases](https://github.com/jpbaking/rusty-conduit-switch/releases) page:
+Releases](https://github.com/rusty-conduit/rusty-conduit-switch/releases) page:
 
 - **Linux:** `rusty-conduit-switch-<version>-linux-amd64.tar.gz` or `linux-arm64.tar.gz` (glibc 2.35 or newer, such as Debian 12 or Ubuntu 22.04 and later)
 - **macOS:** `rusty-conduit-switch-<version>-macos-arm64.tar.gz` (Apple Silicon) or
@@ -37,7 +37,7 @@ docker run --rm \
   -p 127.0.0.1:3128:3128 \
   -p 127.0.0.1:1080:1080 \
   -v "$PWD/conf:/etc/rusty-conduit-switch:ro" \
-  ghcr.io/jpbaking/rusty-conduit-switch:2 \
+  ghcr.io/rusty-conduit/rusty-conduit-switch:2 \
   --config /etc/rusty-conduit-switch/config.toml --watch-config
 ```
 
@@ -49,7 +49,7 @@ limits, and Compose examples.
 Requires a stable Rust toolchain (<https://rustup.rs>):
 
 ```sh
-git clone https://github.com/jpbaking/rusty-conduit-switch.git
+git clone https://github.com/rusty-conduit/rusty-conduit-switch.git
 cd rusty-conduit-switch
 cargo install --path .
 ```
