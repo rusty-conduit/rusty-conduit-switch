@@ -17,7 +17,7 @@ another UID.
 
 | | |
 | :--- | :--- |
-| **Image** | `ghcr.io/rusty-conduit/rusty-conduit-switch` |
+| **Image** | `ghcr.io/rustyconduit/rusty-conduit-switch` |
 | **Tags** | `X.Y.Z`, `X.Y`, `X`, and `latest` (the newest stable release). A pre-release gets only its full version tag. |
 | **Platforms** | `linux/amd64`, `linux/arm64` |
 | **Base** | Ubuntu 26.04 LTS with `ca-certificates` |
@@ -42,7 +42,7 @@ docker run -d --name rusty-conduit-switch --restart unless-stopped \
   -p 127.0.0.1:3128:3128 \
   -p 127.0.0.1:1080:1080 \
   -v "$PWD/conf:/etc/rusty-conduit-switch:ro" \
-  ghcr.io/rusty-conduit/rusty-conduit-switch:2 \
+  ghcr.io/rustyconduit/rusty-conduit-switch:2 \
   --config /etc/rusty-conduit-switch/config.toml --watch-config
 ```
 
@@ -83,11 +83,11 @@ Run the subcommands in a throwaway container with the same mount:
 
 ```sh
 docker run --rm -v "$PWD/conf:/etc/rusty-conduit-switch:ro" \
-  ghcr.io/rusty-conduit/rusty-conduit-switch:2 validate --config /etc/rusty-conduit-switch/config.toml
+  ghcr.io/rustyconduit/rusty-conduit-switch:2 validate --config /etc/rusty-conduit-switch/config.toml
 # config OK: /etc/rusty-conduit-switch/config.toml profiles=3 rules=1
 
 docker run --rm -v "$PWD/conf:/etc/rusty-conduit-switch:ro" \
-  ghcr.io/rusty-conduit/rusty-conduit-switch:2 test-route --config /etc/rusty-conduit-switch/config.toml www.example.com:443
+  ghcr.io/rustyconduit/rusty-conduit-switch:2 test-route --config /etc/rusty-conduit-switch/config.toml www.example.com:443
 # target=www.example.com:443 inbound=http table=[routing] rule=example-via-corp profile=corp chain=corp,direct upstream=http://corp-proxy:3128
 ```
 
@@ -97,7 +97,7 @@ only the settings, add `--settings-only`. To turn an AirSwitch backup into a con
 writable directory:
 
 ```sh
-docker run --rm -v "$PWD/conf:/work" ghcr.io/rusty-conduit/rusty-conduit-switch:2 \
+docker run --rm -v "$PWD/conf:/work" ghcr.io/rustyconduit/rusty-conduit-switch:2 \
   import-airswitch /work/OmegaOptions.bak -o /work/config.toml
 ```
 
@@ -182,7 +182,7 @@ docker run -d --name rusty-conduit-switch \
   -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 \
   -v "$PWD/conf:/etc/rusty-conduit-switch:ro" \
   -v rusty-conduit-switch-logs:/var/log/rusty-conduit-switch \
-  ghcr.io/rusty-conduit/rusty-conduit-switch:2 --config /etc/rusty-conduit-switch/config.toml \
+  ghcr.io/rustyconduit/rusty-conduit-switch:2 --config /etc/rusty-conduit-switch/config.toml \
   --http-access-log /var/log/rusty-conduit-switch/http.log \
   --socks-log /var/log/rusty-conduit-switch/socks.log
 
@@ -238,7 +238,7 @@ docker compose down
 ```yaml
 services:
   rusty-conduit-switch:
-    image: ghcr.io/rusty-conduit/rusty-conduit-switch:2
+    image: ghcr.io/rustyconduit/rusty-conduit-switch:2
     restart: unless-stopped
     command: ["--config", "/etc/rusty-conduit-switch/config.toml", "--watch-config"]
     ports:
@@ -256,7 +256,7 @@ no ports, so nothing outside the network can use it:
 ```yaml
 services:
   proxy:
-    image: ghcr.io/rusty-conduit/rusty-conduit-switch:2
+    image: ghcr.io/rustyconduit/rusty-conduit-switch:2
     restart: unless-stopped
     command: ["--config", "/etc/rusty-conduit-switch/config.toml", "--watch-config"]
     volumes:
@@ -314,7 +314,7 @@ target = ["corp", "direct"]
 ```yaml
 services:
   rusty-conduit-switch:
-    image: ghcr.io/rusty-conduit/rusty-conduit-switch:2
+    image: ghcr.io/rustyconduit/rusty-conduit-switch:2
     restart: unless-stopped
     command: ["--config", "/etc/rusty-conduit-switch/config.toml", "--watch-config"]
     ports:
@@ -335,7 +335,7 @@ services:
       start_period: 5s
 
   corp-proxy:
-    image: ghcr.io/rusty-conduit/rusty-conduit:2
+    image: ghcr.io/rustyconduit/rusty-conduit:2
     command: ["--log-level", "DEBUG"]
 
 secrets:

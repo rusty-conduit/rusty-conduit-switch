@@ -2,7 +2,7 @@
 
 **A lightweight HTTP/HTTPS and SOCKS4/4a/5 Auto Switch proxy server in a single Rust binary: route every connection to named upstream proxies or failover chains with ordered rules, with optional pure-Rust HTTPS MITM inspection, atomic hot-reload, and AirSwitch `.bak` import.**
 
-[![Release](https://img.shields.io/github/v/release/rusty-conduit/rusty-conduit-switch)](https://github.com/rusty-conduit/rusty-conduit-switch/releases)
+[![Release](https://img.shields.io/github/v/release/rusty-conduit/rusty-conduit-switch)](https://github.com/RustyConduit/rusty-conduit-switch/releases)
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
 
 > [!IMPORTANT]
@@ -32,12 +32,12 @@
 
 ### 1. Download or install
 
-Download a prebuilt package for Linux, macOS, or Windows (`amd64` / `arm64`) from **[Releases](https://github.com/rusty-conduit/rusty-conduit-switch/releases)**, run with Docker, or build from source with Rust:
+Download a prebuilt package for Linux, macOS, or Windows (`amd64` / `arm64`) from **[Releases](https://github.com/RustyConduit/rusty-conduit-switch/releases)**, run with Docker, or build from source with Rust:
 
 ```sh
 # Docker (multi-arch: linux/amd64, linux/arm64); see the Docker Guide for Compose
 docker run --rm -p 127.0.0.1:3128:3128 -p 127.0.0.1:1080:1080 \
-  -v "$PWD/conf:/etc/rusty-conduit-switch:ro" ghcr.io/rusty-conduit/rusty-conduit-switch:2 \
+  -v "$PWD/conf:/etc/rusty-conduit-switch:ro" ghcr.io/rustyconduit/rusty-conduit-switch:2 \
   --config /etc/rusty-conduit-switch/config.toml --watch-config
 
 # Or build from source
