@@ -2,8 +2,9 @@
 
 **A lightweight HTTP/HTTPS and SOCKS4/4a/5 Auto Switch proxy server in a single Rust binary: route every connection to named upstream proxies or failover chains with ordered rules, with optional pure-Rust HTTPS MITM inspection, atomic hot-reload, and AirSwitch `.bak` import.**
 
-[![Release](https://img.shields.io/github/v/release/rusty-conduit/rusty-conduit-switch)](https://github.com/RustyConduit/rusty-conduit-switch/releases)
+[![Release](https://img.shields.io/github/v/release/RustyConduit/rusty-conduit-switch)](https://github.com/RustyConduit/rusty-conduit-switch/releases)
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
+[![Website](https://img.shields.io/badge/website-rustyconduit.lazyway.io-2563eb)](https://rustyconduit.lazyway.io/)
 
 > [!IMPORTANT]
 > **For development, testing, labs, and homelabs.** These tools are well tested and built
